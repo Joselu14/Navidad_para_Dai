@@ -323,8 +323,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){resume=!so
 let scene='lock';
 function go(id){scene=id;document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id))}
 let typed='',busy=false,fails=0;
+/* en el celular, el primer toque pasa a pantalla completa (Safari de iPhone no lo permite) */
+function pantallaCompleta(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(!f||document.fullscreenElement||document.webkitFullscreenElement||!matchMedia('(pointer: coarse)').matches)return;
+  try{const r=f.call(d,{navigationUI:'hide'});r&&r.catch(()=>{})}catch(e){}}
 function press(k){
-  if(!ready||busy||scene!=='lock')return;
+  if(!ready||busy||scene!=='lock')return;pantallaCompleta();
   if(k==='x')typed=typed.slice(0,-1);else if(typed.length<4)typed+=k;
   paint();
   if(typed.length===4){busy=true;
